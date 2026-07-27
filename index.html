@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Food Order</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#fff4e6;
+    margin:0;
+}
+header{
+    background:#4CAF50;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+.item{
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 0 10px #ccc;
+}
+.item img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+}
+button{
+    background:orange;
+    color:white;
+    border:none;
+    padding:10px;
+    margin-top:10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{
+    background:darkorange;
+}
+#cartPage,#checkoutPage{
+    display:none;
+}
+.cartRow{
+    display:flex;
+    justify-content:space-between;
+    background:white;
+    padding:10px;
+    margin:10px 0;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍗 Crispy Bites</h1>
+<p>Fresh And Delicious</p>
+</header>
+
+<div class="container">
+
+<!-- MENU -->
+<div id="menuPage">
+
+<div class="menu">
+
+<div class="item">
+<img src="https://placehold.co/300x180?text=Burger">
+<h3>Cheese Burger</h3>
+<p>₹99</p>
+<button class="add" data-name="Cheese Burger" data-price="99">Add</button>
+</div>
+
+<div class="item">
+<img src="https://placehold.co/300x180?text=Pasta">
+<h3>White Sauce Pasta</h3>
+<p>₹189</p>
+<button class="add" data-name="White Sauce Pasta" data-price="189">Add</button>
+</div>
+
+<div class="item">
+<img src="https://placehold.co/300x180?text=Noodles">
+<h3>Veg Noodles</h3>
+<p>₹149</p>
+<button class="add" data-name="Veg Noodles" data-price="149">Add</button>
+</div>
+
+<div class="item">
+<img src="https://placehold.co/300x180?text=Coffee">
+<h3>Cold Coffee</h3>
+<p>₹89</p>
+<button class="add" data-name="Cold Coffee" data-price="89">Add</button>
+</div>
+
+</div>
+
+<br>
+<button onclick="openCart()">Go To Cart</button>
+
+</div>
+
+<!-- CART -->
+<div id="cartPage">
+
+<h2>Your Cart</h2>
+
+<div id="cartList"></div>
+
+<h3>Total : ₹<span id="total">0</span></h3>
+
+<button onclick="backMenu()">Back</button>
+<button onclick="checkout()">Checkout</button>
+
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkoutPage">
+
+<h2>Checkout</h2>
+
+<h3>Amount : ₹<span id="pay"></span></h3>
+
+<form onsubmit="finishOrder();return false;">
+
+<input type="text" id="user" placeholder="Name" required>
+
+<input type="text" id="addr" placeholder="Address" required>
+
+<input type="tel" id="phone" placeholder="Mobile" required>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const cart=[];
+let amount=0;
+
+document.querySelectorAll(".add").forEach(btn=>{
+
+btn.addEventListener("click",function(){
+
+cart.push({
+name:this.dataset.name,
+price:Number(this.dataset.price)
+});
+
+amount+=Number(this.dataset.price);
+
+alert("Added Successfully");
+
+});
+
+});
+
+function openCart(){
+
+document.getElementById("menuPage").style.display="none";
+document.getElementById("cartPage").style.display="block";
+
+let list=document.getElementById("cartList");
+
+list.innerHTML="";
+
+if(cart.length==0){
+list.innerHTML="<p>Cart Empty</p>";
+}
+else{
+
+cart.forEach(item=>{
+
+list.innerHTML+=`
+<div class="cartRow">
+<span>${item.name}</span>
+<span>₹${item.price}</span>
+</div>`;
+
+});
+
+}
+
+document.getElementById("total").innerHTML=amount;
+
+}
+
+function backMenu(){
+
+document.getElementById("menuPage").style.display="block";
+document.getElementById("cartPage").style.display="none";
+document.getElementById("checkoutPage").style.display="none";
+
+}
+
+function checkout(){
+
+document.getElementById("cartPage").style.display="none";
+document.getElementById("checkoutPage").style.display="block";
+
+document.getElementById("pay").innerHTML=amount;
+
+}
+
+function finishOrder(){
+
+alert(
+"Order Placed\n\n"+
+"Name : "+document.getElementById("user").value+
+"\nAddress : "+document.getElementById("addr").value+
+"\nMobile : "+document.getElementById("phone").value+
+"\nTotal : ₹"+amount
+);
+
+cart.length=0;
+amount=0;
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
